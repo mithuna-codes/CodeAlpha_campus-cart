@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Shop | CampusCart{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">SIMPLE. USEFUL. EVERYDAY.</p><h1>Find your everyday essentials.</h1><p>A sample online store built with Django.</p></section>
+<h2>Products</h2><div class="grid">{% for p in products %}<article class="card">{% if p.image_url %}
+<img src="{{ p.image_url }}" alt="{{ p.name }}" class="product-image">
+{% else %}
+<div class="product-art">✦</div>
+{% endif %}<h3>{{ p.name }}</h3><p>{{ p.description|truncatechars:75 }}</p><strong>₹{{ p.price }}</strong><div class="actions"><a class="button secondary" href="{% url 'product_detail' p.pk %}">Details</a><a class="button" href="{% url 'add_to_cart' p.pk %}">Add to cart</a></div></article>{% empty %}<p>No products yet. Run the seed_products command.</p>{% endfor %}</div>{% endblock %}

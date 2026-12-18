@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel"><div class="product-art big">✦</div><p class="eyebrow">PRODUCT DETAILS</p><h1>{{ product.name }}</h1><p>{{ product.description }}</p><h2>₹{{ product.price }}</h2><p>{{ product.stock }} available</p><a class="button" href="{% url 'add_to_cart' product.pk %}">Add to cart</a></section>{% endblock %}
